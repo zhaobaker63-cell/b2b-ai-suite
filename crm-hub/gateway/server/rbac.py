@@ -1,5 +1,6 @@
 """
 Role-Based Access Control (RBAC) definition & enforcement matrix for the CRM Data Block.
+Aligned strictly with config/crm_mcp_schema.json (24 tools) and config/rag_mcp_schema.json (2 tools).
 
 Note: Personal email/IM channels (WeChat, QQ/TIM, DingTalk, IMAP) run locally on each
 user's machine via local-info-hub and are intentionally excluded from this shared CRM gateway.
@@ -7,86 +8,51 @@ user's machine via local-info-hub and are intentionally excluded from this share
 from typing import Any, Dict, Optional, Set, Tuple
 
 RAG_TOOLS: Set[str] = {
-    "product_kb_search",
-    "product_kb_get_product",
-    "product_kb_get_bundle",
-    "product_kb_lookup_manual_fact",
-    "product_kb_list_missing_fields",
-    "product_kb_get_schema",
-    "product_kb_refresh_status",
-    "product_kb_resolve_media",
+    "search_products",
+    "get_product_knowledge",
+}
+
+ADMIN_ONLY_TOOLS: Set[str] = {
+    "get_database_status",
+    "list_business_tables",
+    # Exposes both sales share and factory procurement cost in one record
+    "get_customer_category_orders",
+}
+
+SHARED_TOOLS: Set[str] = {
+    "find_product",
+    "find_product_specifications",
+    "describe_dynamic_analysis",
+    "run_dynamic_analysis",
+    "query_business_history",
+}
+
+SALES_TOOLS: Set[str] = {
+    "find_customer",
+    "get_customer_business_profile",
+    "get_customer_profile",
+    "get_customer_overview",
+    "get_customer_quotes",
+    "get_quote_details",
+    "get_customer_contracts",
+    "get_customer_contracts_in_year",
+    "get_contract_details",
+    "get_customer_contract_items",
+    "get_customer_products",
+    "get_quarterly_top_customers",
+}
+
+PURCHASE_TOOLS: Set[str] = {
+    "get_purchase_orders",
+    "get_purchase_order_details",
+    "get_customer_factory_distribution",
+    "get_category_factory_summary",
 }
 
 ROLE_PERMISSIONS: Dict[str, Set[str]] = {
-    "ADMIN": {
-        "check_environment",
-        "search_customers",
-        "search_products",
-        "get_customer_history",
-        "get_product_history",
-        "get_order_details",
-        "get_quote_details",
-        "get_quarterly_sales_summary",
-        "get_quarterly_top_customers",
-        "get_quarterly_top_customers",
-        "describe_dynamic_analysis",
-        "run_dynamic_analysis",
-        "compare_periods",
-        "get_data_update_status",
-        "get_purchase_orders",
-        "search_suppliers",
-        "get_customer_summary",
-        "get_order_history",
-        "get_supplier_orders",
-        "search_quotes",
-        "get_monthly_sales",
-        "get_top_customers",
-        "get_product_sales_summary",
-        "get_quarterly_category_summary",
-        "get_annual_comparison",
-        "list_snapshots",
-        *RAG_TOOLS,
-    },
-    "SALES": {
-        "search_customers",
-        "search_products",
-        "get_customer_history",
-        "get_product_history",
-        "get_order_details",
-        "get_quote_details",
-        "get_quarterly_sales_summary",
-        "get_quarterly_top_customers",
-        "get_quarterly_top_customers",
-        "describe_dynamic_analysis",
-        "run_dynamic_analysis",
-        "compare_periods",
-        "get_customer_summary",
-        "get_order_history",
-        "search_quotes",
-        "get_monthly_sales",
-        "get_top_customers",
-        "get_product_sales_summary",
-        "get_quarterly_category_summary",
-        "get_annual_comparison",
-        *RAG_TOOLS,
-    },
-    "PURCHASE": {
-        "search_products",
-        "get_product_history",
-        "get_purchase_orders",
-        "search_suppliers",
-        "get_supplier_orders",
-        "describe_dynamic_analysis",
-        "run_dynamic_analysis",
-        "compare_periods",
-        *RAG_TOOLS,
-    },
-}
-
-ADMIN_ONLY_TOOLS = {
-    "check_environment",
-    "get_data_update_status",
-    "list_snapshots",
+    "ADMIN": RAG_TOOLS | ADMIN_ONLY_TOOLS | SHARED_TOOLS | SALES_TOOLS | PURCHASE_TOOLS,
+    "SALES": RAG_TOOLS | SHARED_TOOLS | SALES_TOOLS,
+    "PURCHASE": RAG_TOOLS | SHARED_TOOLS | PURCHASE_TOOLS,
 }
 
 PURCHASE_FORBIDDEN_DYNAMIC_FIELDS = {
@@ -114,13 +80,20 @@ def is_tool_allowed(role: str, tool_name: str, arguments: Optional[Dict[str, Any
 
     allowed = ROLE_PERMISSIONS[role_upper]
     if tool_name not in allowed:
-        if role_upper == "PURCHASE" and tool_name in ("get_quote_details", "search_quotes", "get_quarterly_sales_summary"):
-            return False, f"FORBIDDEN: PURCHASE role cannot access sales quotes or commercial margin tool '{tool_name}'."
-        if role_upper == "SALES" and tool_name in ("get_purchase_orders", "search_suppliers", "get_supplier_orders"):
-            return False, f"FORBIDDEN: SALES role cannot access procurement tool '{tool_name}'."
+        if role_upper == "PURCHASE" and tool_name in SALES_TOOLS:
+            return False, f"FORBIDDEN: PURCHASE role cannot access sales/quotation tool '{tool_name}'."
+        if role_upper == "SALES" and tool_name in PURCHASE_TOOLS:
+            return False, f"FORBIDDEN: SALES role cannot access procurement/factory tool '{tool_name}'."
         return False, f"FORBIDDEN: Role '{role_upper}' is not authorized to invoke tool '{tool_name}'."
 
-    if tool_name in ("run_dynamic_analysis", "compare_periods") and arguments and isinstance(arguments, dict):
+    if tool_name == "query_business_history" and arguments and isinstance(arguments, dict):
+        domain = str(arguments.get("domain", arguments.get("record_type", ""))).lower()
+        if role_upper == "PURCHASE" and domain in ("sales", "sale", "quote", "quotation", "contract"):
+            return False, f"FORBIDDEN: PURCHASE role cannot query '{domain}' history domain."
+        if role_upper == "SALES" and domain in ("purchase", "procurement", "factory") and not arguments.get("released_only"):
+            return False, f"FORBIDDEN: SALES role cannot query raw procurement history domain '{domain}'."
+
+    if tool_name == "run_dynamic_analysis" and arguments and isinstance(arguments, dict):
         req = arguments.get("request", arguments)
         if isinstance(req, dict):
             fields_to_check: Set[str] = set()
