@@ -4,6 +4,7 @@ Use only the skills materially relevant to the active task.
 
 - `customer-analysis` — 拆解客户消息、需求、意图、项目阶段
 - `prospecting` — 潜客研究、筛选、机会判断、产品匹配、开发策略
+- `b2b-customer-due-diligence` — 客户深度背调（核验官网、工商、域名、Archive、Maps、LinkedIn 与社媒，输出可追溯 `CUSTOMER_PROFILE`）
 - `gap-strategy` — 客户要求 vs 公司/供应商现状 vs 行业/合规边界
 - `negotiation` — MOQ、价格、付款、交期、样品费、模具费、补偿等
 - `business-writing` — Email、WhatsApp、LinkedIn、Follow-up 等商务输出
@@ -14,7 +15,8 @@ Use only the skills materially relevant to the active task.
 
 Typical routing:
 - 解释客户消息 → `customer-analysis`
-- 新客户开发 → `prospecting`
+- 新客户开发 → `prospecting`（需核验主体真伪/风险/关键人时先跑 `b2b-customer-due-diligence`）
+- 客户深度背调/核验公司真实性与社媒 → `b2b-customer-due-diligence`
 - 要求与能力冲突 → `customer-analysis` + `gap-strategy`
 - MOQ/价格/付款/交期 → `negotiation`
 - 写邮件/消息 → 先做必要分析，再 `business-writing`

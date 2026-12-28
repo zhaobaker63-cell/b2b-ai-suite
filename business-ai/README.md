@@ -34,6 +34,7 @@ B2B Trade Business AI 的目标，是让 AI 更像一个有边界的外贸项目
 |---|---|---|
 | `customer-analysis` | 客户邮件、询盘、PO、会议内容拆解 | 区分事实、问题、压力点、未决事项，不把猜测当事实 |
 | `prospecting` | 潜客研究、筛选、机会判断、产品切入 | 不再只发全目录，而是找更有可能成交的切入口 |
+| `b2b-customer-due-diligence` | 官网、工商、域名、Archive、Maps、LinkedIn 与主流社媒核验 | 多源交叉验证并输出可追溯 `CUSTOMER_PROFILE`，减少漏查与 AI 随机性 |
 | `gap-strategy` | 客户要求 vs 公司/工厂现状 vs 行业/合规边界 | 先找真正 Gap，再决定稳预期、降风险、谈判或替代方案 |
 | `negotiation` | MOQ、价格、付款、交期、模具费、样品费、补偿等 | 区分硬约束与可交换条件，不擅自许诺未授权让步 |
 | `business-writing` | Email、WhatsApp、LinkedIn、Follow-up | 把中文商业意图转成自然、专业、不软弱的商务表达 |
