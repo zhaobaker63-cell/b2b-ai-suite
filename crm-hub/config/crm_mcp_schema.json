@@ -1,0 +1,1796 @@
+[
+  {
+    "name": "get_database_status",
+    "title": null,
+    "description": "检查固定本地副本、专用只读身份及已验证功能；不接受服务器或SQL参数。 返回统一数据凭证；task_id 可固定跨调用版本。",
+    "inputSchema": {
+      "properties": {
+        "task_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Task Id"
+        }
+      },
+      "title": "get_database_statusArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "list_business_tables",
+    "title": null,
+    "description": "已审核业务表目录及固定只读快照行数。不是任意表查询接口。 返回统一数据凭证；task_id 可固定跨调用版本。",
+    "inputSchema": {
+      "$defs": {
+        "Family": {
+          "enum": [
+            "all",
+            "customer",
+            "quotation",
+            "contract",
+            "product",
+            "procurement",
+            "shipping"
+          ],
+          "title": "Family",
+          "type": "string"
+        }
+      },
+      "properties": {
+        "family": {
+          "$ref": "#/$defs/Family",
+          "default": "all"
+        },
+        "limit": {
+          "default": 20,
+          "maximum": 50,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "offset": {
+          "default": 0,
+          "maximum": 2000,
+          "minimum": 0,
+          "title": "Offset",
+          "type": "integer"
+        },
+        "task_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Task Id"
+        }
+      },
+      "title": "list_business_tablesArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "get_customer_contracts_in_year",
+    "title": null,
+    "description": "按签订日期查询客户外销合同快照及原始金额；不表示实际销售订单或确认收入。 返回统一数据凭证；task_id 可固定跨调用版本。",
+    "inputSchema": {
+      "properties": {
+        "customer_id": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "maxLength": 100,
+              "minLength": 1,
+              "type": "string"
+            }
+          ],
+          "title": "Customer Id"
+        },
+        "year": {
+          "maximum": 2100,
+          "minimum": 2000,
+          "title": "Year",
+          "type": "integer"
+        },
+        "limit": {
+          "default": 20,
+          "maximum": 50,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "task_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Task Id"
+        }
+      },
+      "required": [
+        "customer_id",
+        "year"
+      ],
+      "title": "get_customer_contracts_in_yearArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "get_contract_details",
+    "title": null,
+    "description": "合同产品、规格文本、数量和价格快照。接受真实ID或兼容别名，不跨接未验证产品主档。 返回统一数据凭证；task_id 可固定跨调用版本。",
+    "inputSchema": {
+      "properties": {
+        "contract_id": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "maxLength": 100,
+              "minLength": 1,
+              "type": "string"
+            }
+          ],
+          "title": "Contract Id"
+        },
+        "limit": {
+          "default": 20,
+          "maximum": 50,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "task_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Task Id"
+        }
+      },
+      "required": [
+        "contract_id"
+      ],
+      "title": "get_contract_detailsArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "get_quote_details",
+    "title": null,
+    "description": "报价产品及规格、数量、价格快照，不推断报价到成交的转换。 返回统一数据凭证；task_id 可固定跨调用版本。",
+    "inputSchema": {
+      "properties": {
+        "quote_id": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "maxLength": 100,
+              "minLength": 1,
+              "type": "string"
+            }
+          ],
+          "title": "Quote Id"
+        },
+        "limit": {
+          "default": 20,
+          "maximum": 50,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "task_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Task Id"
+        }
+      },
+      "required": [
+        "quote_id"
+      ],
+      "title": "get_quote_detailsArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "get_customer_contract_items",
+    "title": null,
+    "description": "客户某年签约产品及规格快照；不据此认定实际购买、交付或收款。 返回统一数据凭证；task_id 可固定跨调用版本。",
+    "inputSchema": {
+      "properties": {
+        "customer_id": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "maxLength": 100,
+              "minLength": 1,
+              "type": "string"
+            }
+          ],
+          "title": "Customer Id"
+        },
+        "year": {
+          "maximum": 2100,
+          "minimum": 2000,
+          "title": "Year",
+          "type": "integer"
+        },
+        "limit": {
+          "default": 20,
+          "maximum": 50,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "task_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Task Id"
+        }
+      },
+      "required": [
+        "customer_id",
+        "year"
+      ],
+      "title": "get_customer_contract_itemsArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "find_product_specifications",
+    "title": null,
+    "description": "独立查询规格主表；不推断规格与合同/订单产品的未验证关联。 返回统一数据凭证；task_id 可固定跨调用版本。",
+    "inputSchema": {
+      "properties": {
+        "specification": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Specification",
+          "type": "string"
+        },
+        "limit": {
+          "default": 20,
+          "maximum": 50,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "task_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Task Id"
+        }
+      },
+      "required": [
+        "specification"
+      ],
+      "title": "find_product_specificationsArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "get_purchase_orders",
+    "title": null,
+    "description": "按对方主体别名及签订日期查询采购合同；主体不自动认定为生产工厂。 返回统一数据凭证；task_id 可固定跨调用版本。",
+    "inputSchema": {
+      "properties": {
+        "counterparty_id": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "maxLength": 100,
+              "minLength": 1,
+              "type": "string"
+            }
+          ],
+          "title": "Counterparty Id"
+        },
+        "year": {
+          "maximum": 2100,
+          "minimum": 2000,
+          "title": "Year",
+          "type": "integer"
+        },
+        "limit": {
+          "default": 20,
+          "maximum": 50,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "task_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Task Id"
+        }
+      },
+      "required": [
+        "counterparty_id",
+        "year"
+      ],
+      "title": "get_purchase_ordersArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "get_purchase_order_details",
+    "title": null,
+    "description": "采购合同明细快照及原始金额；不表示工厂分配金额。 返回统一数据凭证；task_id 可固定跨调用版本。",
+    "inputSchema": {
+      "properties": {
+        "purchase_id": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "maxLength": 100,
+              "minLength": 1,
+              "type": "string"
+            }
+          ],
+          "title": "Purchase Id"
+        },
+        "limit": {
+          "default": 20,
+          "maximum": 50,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "task_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Task Id"
+        }
+      },
+      "required": [
+        "purchase_id"
+      ],
+      "title": "get_purchase_order_detailsArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "get_quarterly_top_customers",
+    "title": null,
+    "description": "按采购下达日期查示例品类实际订单客户TOP10；USD/EUR/CNY分别排名，销售额按已下发份额计算。已验收2026Q3。 返回统一数据凭证；task_id 可固定跨调用版本。",
+    "inputSchema": {
+      "properties": {
+        "year": {
+          "default": 2026,
+          "maximum": 2100,
+          "minimum": 2000,
+          "title": "Year",
+          "type": "integer"
+        },
+        "quarter": {
+          "default": 3,
+          "maximum": 4,
+          "minimum": 1,
+          "title": "Quarter",
+          "type": "integer"
+        },
+        "limit": {
+          "default": 10,
+          "maximum": 10,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "task_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Task Id"
+        }
+      },
+      "title": "get_quarterly_top_customersArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "get_customer_category_orders",
+    "title": null,
+    "description": "客户示例品类实际采购下发明细及对应客户订单、产品、数量、销售份额和工厂采购金额。此工具按已验收的 2026Q3 口径查询，其他期间使用 query_business_history。 返回统一数据凭证；task_id 可固定跨调用版本。",
+    "inputSchema": {
+      "properties": {
+        "customer_id": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "maxLength": 100,
+              "minLength": 1,
+              "type": "string"
+            }
+          ],
+          "title": "Customer Id"
+        },
+        "year": {
+          "default": 2026,
+          "maximum": 2100,
+          "minimum": 2000,
+          "title": "Year",
+          "type": "integer"
+        },
+        "quarter": {
+          "default": 3,
+          "maximum": 4,
+          "minimum": 1,
+          "title": "Quarter",
+          "type": "integer"
+        },
+        "limit": {
+          "default": 50,
+          "maximum": 50,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "offset": {
+          "default": 0,
+          "maximum": 2000,
+          "minimum": 0,
+          "title": "Offset",
+          "type": "integer"
+        },
+        "task_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Task Id"
+        }
+      },
+      "required": [
+        "customer_id"
+      ],
+      "title": "get_customer_category_ordersArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "get_customer_factory_distribution",
+    "title": null,
+    "description": "客户示例品类订单工厂TOP3：采购金额人民币独立统计，显示采购单数、原单位数量及客户采购额占比。 返回统一数据凭证；task_id 可固定跨调用版本。",
+    "inputSchema": {
+      "properties": {
+        "customer_id": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "maxLength": 100,
+              "minLength": 1,
+              "type": "string"
+            }
+          ],
+          "title": "Customer Id"
+        },
+        "year": {
+          "default": 2026,
+          "maximum": 2100,
+          "minimum": 2000,
+          "title": "Year",
+          "type": "integer"
+        },
+        "quarter": {
+          "default": 3,
+          "maximum": 4,
+          "minimum": 1,
+          "title": "Quarter",
+          "type": "integer"
+        },
+        "task_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Task Id"
+        }
+      },
+      "required": [
+        "customer_id"
+      ],
+      "title": "get_customer_factory_distributionArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "get_customer_business_profile",
+    "title": null,
+    "description": "客户公司业务摘要，不返回联系人、电话、邮箱、地址或认证信息。 返回统一数据凭证；task_id 可固定跨调用版本。",
+    "inputSchema": {
+      "properties": {
+        "customer_id": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "maxLength": 100,
+              "minLength": 1,
+              "type": "string"
+            }
+          ],
+          "title": "Customer Id"
+        },
+        "task_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Task Id"
+        }
+      },
+      "required": [
+        "customer_id"
+      ],
+      "title": "get_customer_business_profileArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "get_category_factory_summary",
+    "title": null,
+    "description": "各币种示例品类TOP10客户与其工厂TOP3汇总，客户销售额与工厂采购额分开统计。 返回统一数据凭证；task_id 可固定跨调用版本。",
+    "inputSchema": {
+      "properties": {
+        "year": {
+          "default": 2026,
+          "maximum": 2100,
+          "minimum": 2000,
+          "title": "Year",
+          "type": "integer"
+        },
+        "quarter": {
+          "default": 3,
+          "maximum": 4,
+          "minimum": 1,
+          "title": "Quarter",
+          "type": "integer"
+        },
+        "task_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Task Id"
+        }
+      },
+      "title": "get_category_factory_summaryArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "find_customer",
+    "title": null,
+    "description": "检索客户公司名称、国家及ID；同一任务固定数据快照，不返回个人联系方式。 返回统一数据凭证；task_id 可固定跨调用版本。",
+    "inputSchema": {
+      "properties": {
+        "name": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "limit": {
+          "default": 20,
+          "maximum": 50,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "task_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Task Id"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "find_customerArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "find_product",
+    "title": null,
+    "description": "检索产品主档名称、SKU及ID；不推断未验证的合同产品主档关联。 返回统一数据凭证；task_id 可固定跨调用版本。",
+    "inputSchema": {
+      "properties": {
+        "name": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "limit": {
+          "default": 20,
+          "maximum": 50,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "task_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Task Id"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "find_productArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "get_customer_quotes",
+    "title": null,
+    "description": "客户历史报价及明细数量。 返回统一数据凭证；task_id 可固定跨调用版本。",
+    "inputSchema": {
+      "properties": {
+        "customer_id": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "maxLength": 100,
+              "minLength": 1,
+              "type": "string"
+            }
+          ],
+          "title": "Customer Id"
+        },
+        "limit": {
+          "default": 20,
+          "maximum": 50,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "task_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Task Id"
+        }
+      },
+      "required": [
+        "customer_id"
+      ],
+      "title": "get_customer_quotesArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "get_customer_contracts",
+    "title": null,
+    "description": "客户历史合同及明细数量；合同不直接视为实际订单。 返回统一数据凭证；task_id 可固定跨调用版本。",
+    "inputSchema": {
+      "properties": {
+        "customer_id": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "maxLength": 100,
+              "minLength": 1,
+              "type": "string"
+            }
+          ],
+          "title": "Customer Id"
+        },
+        "limit": {
+          "default": 20,
+          "maximum": 50,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "task_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Task Id"
+        }
+      },
+      "required": [
+        "customer_id"
+      ],
+      "title": "get_customer_contractsArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "get_customer_products",
+    "title": null,
+    "description": "未验证的产品主档关联保持阻塞；可使用已验证的合同明细快照工具。 返回统一数据凭证；task_id 可固定跨调用版本。",
+    "inputSchema": {
+      "properties": {
+        "customer_id": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "maxLength": 100,
+              "minLength": 1,
+              "type": "string"
+            }
+          ],
+          "title": "Customer Id"
+        },
+        "limit": {
+          "default": 20,
+          "maximum": 50,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "task_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Task Id"
+        }
+      },
+      "required": [
+        "customer_id"
+      ],
+      "title": "get_customer_productsArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "get_customer_overview",
+    "title": null,
+    "description": "客户报价、合同统计概览。 返回统一数据凭证；task_id 可固定跨调用版本。",
+    "inputSchema": {
+      "properties": {
+        "customer_id": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "maxLength": 100,
+              "minLength": 1,
+              "type": "string"
+            }
+          ],
+          "title": "Customer Id"
+        },
+        "limit": {
+          "default": 20,
+          "maximum": 50,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "task_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Task Id"
+        }
+      },
+      "required": [
+        "customer_id"
+      ],
+      "title": "get_customer_overviewArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "get_customer_profile",
+    "title": null,
+    "description": "客户业务档案统计摘要，不返回联系人资料。 返回统一数据凭证；task_id 可固定跨调用版本。",
+    "inputSchema": {
+      "properties": {
+        "customer_id": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "maxLength": 100,
+              "minLength": 1,
+              "type": "string"
+            }
+          ],
+          "title": "Customer Id"
+        },
+        "limit": {
+          "default": 20,
+          "maximum": 50,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "task_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Task Id"
+        }
+      },
+      "required": [
+        "customer_id"
+      ],
+      "title": "get_customer_profileArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "query_business_history",
+    "title": null,
+    "description": "查询CRM 快照全部期间的采购、销售或报价明细。条件可组合。客户实购用 purchase + released_only，日期为采购单据日期。按产品来源 ID 或CRM 品类（含子类）过滤。RAG 用 product.rag_source 的 source_id 和 external_id 查档。默认返回摘要，按 line_id 查询时默认返回原始明细。limit 为 1 到 50 的行数上限，长明细会提前分页。将 next_after_line_id 传给 after_line_id，直到 has_more 为 false。 返回统一数据凭证；task_id 可固定跨调用版本。",
+    "inputSchema": {
+      "$defs": {
+        "DocumentKind": {
+          "enum": [
+            "purchase",
+            "sale",
+            "quote"
+          ],
+          "title": "DocumentKind",
+          "type": "string"
+        }
+      },
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/DocumentKind",
+          "default": "purchase"
+        },
+        "customer_id": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "maxLength": 100,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Customer Id"
+        },
+        "supplier_id": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "maxLength": 100,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Supplier Id"
+        },
+        "product_id": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Product Id"
+        },
+        "product_type_id": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Product Type Id"
+        },
+        "document_id": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Document Id"
+        },
+        "line_id": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Line Id"
+        },
+        "sales_contract_id": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sales Contract Id"
+        },
+        "start": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start"
+        },
+        "end_exclusive": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End Exclusive"
+        },
+        "released_only": {
+          "default": false,
+          "title": "Released Only",
+          "type": "boolean"
+        },
+        "after_line_id": {
+          "default": 0,
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "After Line Id",
+          "type": "integer"
+        },
+        "limit": {
+          "default": 20,
+          "maximum": 50,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "detail": {
+          "anyOf": [
+            {
+              "enum": [
+                "full",
+                "summary"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Detail"
+        },
+        "task_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Task Id"
+        }
+      },
+      "title": "query_business_historyArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "describe_dynamic_analysis",
+    "title": null,
+    "description": "返回动态分析工作台可组合的审核维度、指标、过滤器、业务口径与安全边界；不读取业务明细。 返回统一数据凭证；task_id 可固定跨调用版本。",
+    "inputSchema": {
+      "properties": {
+        "task_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Task Id"
+        }
+      },
+      "title": "describe_dynamic_analysisArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "run_dynamic_analysis",
+    "title": null,
+    "description": "执行动态结构化分析计划。仅接受审核维度、指标和参数化过滤器，不接受 SQL/Python。实际订单限定为已下发采购；币种与数量单位自动隔离；最多返回 200 个分组，并附快照凭证与 plan_hash。 返回统一数据凭证；task_id 可固定跨调用版本。",
+    "inputSchema": {
+      "$defs": {
+        "AnalysisFilter": {
+          "additionalProperties": false,
+          "properties": {
+            "field": {
+              "$ref": "#/$defs/FilterField"
+            },
+            "op": {
+              "$ref": "#/$defs/FilterOperator",
+              "default": "eq"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "integer"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              ],
+              "title": "Value"
+            }
+          },
+          "required": [
+            "field",
+            "value"
+          ],
+          "title": "AnalysisFilter",
+          "type": "object"
+        },
+        "Dimension": {
+          "enum": [
+            "year",
+            "quarter",
+            "month",
+            "customer_id",
+            "customer_name",
+            "salesperson_code",
+            "supplier_id",
+            "supplier_name",
+            "product_id",
+            "product_sku",
+            "product_name",
+            "product_type_id",
+            "product_type",
+            "currency",
+            "quantity_unit",
+            "country",
+            "contract_number",
+            "purchase_number",
+            "contract_prefix",
+            "has_purchase_issued"
+          ],
+          "title": "Dimension",
+          "type": "string"
+        },
+        "DynamicAnalysisRequest": {
+          "additionalProperties": false,
+          "properties": {
+            "dataset": {
+              "enum": [
+                "released_customer_orders",
+                "all_sales_contracts"
+              ],
+              "default": "released_customer_orders",
+              "title": "Dataset",
+              "type": "string"
+            },
+            "dimensions": {
+              "items": {
+                "$ref": "#/$defs/Dimension"
+              },
+              "maxItems": 6,
+              "title": "Dimensions",
+              "type": "array"
+            },
+            "metrics": {
+              "items": {
+                "$ref": "#/$defs/Metric"
+              },
+              "maxItems": 10,
+              "minItems": 1,
+              "title": "Metrics",
+              "type": "array"
+            },
+            "filters": {
+              "items": {
+                "$ref": "#/$defs/AnalysisFilter"
+              },
+              "maxItems": 12,
+              "title": "Filters",
+              "type": "array"
+            },
+            "order_by": {
+              "items": {
+                "$ref": "#/$defs/OrderBy"
+              },
+              "maxItems": 3,
+              "title": "Order By",
+              "type": "array"
+            },
+            "limit": {
+              "default": 50,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "metrics"
+          ],
+          "title": "DynamicAnalysisRequest",
+          "type": "object"
+        },
+        "FilterField": {
+          "enum": [
+            "purchase_date",
+            "contract_date",
+            "customer_id",
+            "salesperson_code",
+            "supplier_id",
+            "product_id",
+            "product_type_id",
+            "product_sku",
+            "product_name",
+            "currency",
+            "quantity_unit",
+            "country",
+            "contract_number",
+            "purchase_number",
+            "contract_prefix",
+            "has_purchase_issued"
+          ],
+          "title": "FilterField",
+          "type": "string"
+        },
+        "FilterOperator": {
+          "enum": [
+            "eq",
+            "in",
+            "gte",
+            "lt",
+            "contains"
+          ],
+          "title": "FilterOperator",
+          "type": "string"
+        },
+        "Metric": {
+          "enum": [
+            "line_count",
+            "order_count",
+            "contract_count",
+            "customer_count",
+            "supplier_count",
+            "product_count",
+            "sum_quantity",
+            "sum_sales_amount",
+            "sum_purchase_amount_rmb",
+            "avg_sales_unit_price",
+            "avg_purchase_unit_price_rmb",
+            "first_order_date",
+            "last_order_date",
+            "active_order_days"
+          ],
+          "title": "Metric",
+          "type": "string"
+        },
+        "OrderBy": {
+          "additionalProperties": false,
+          "properties": {
+            "field": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "title": "Field",
+              "type": "string"
+            },
+            "direction": {
+              "default": "desc",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "title": "Direction",
+              "type": "string"
+            }
+          },
+          "required": [
+            "field"
+          ],
+          "title": "OrderBy",
+          "type": "object"
+        }
+      },
+      "properties": {
+        "request": {
+          "$ref": "#/$defs/DynamicAnalysisRequest"
+        },
+        "task_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Task Id"
+        }
+      },
+      "required": [
+        "request"
+      ],
+      "title": "run_dynamic_analysisArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  }
+]

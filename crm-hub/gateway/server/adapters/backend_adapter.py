@@ -15,7 +15,7 @@ from mcp.client.stdio import stdio_client
 HUB_ROOT = Path(os.environ.get("CRM_HUB_ROOT", Path(__file__).resolve().parents[3])).resolve()
 CRM_PYTHON = os.environ.get("CRM_PYTHON", sys.executable)
 CRM_ENTRY = os.environ.get("CRM_MCP_ENTRY", str(HUB_ROOT / "core" / "mcp_server.py"))
-RAG_ENTRY = os.environ.get("RAG_MCP_ENTRY", str(HUB_ROOT / "rag" / "05-retrieval-tool" / "mcp_server.py"))
+RAG_ENTRY = os.environ.get("RAG_MCP_ENTRY", str(HUB_ROOT / "rag" / "05-retrieval-tool" / "runtime" / "mcp_server.py"))
 CRM_SCHEMA_PATH = Path(os.environ.get("CRM_SCHEMA_PATH", HUB_ROOT / "config" / "crm_mcp_schema.json"))
 RAG_SCHEMA_PATH = Path(os.environ.get("RAG_SCHEMA_PATH", HUB_ROOT / "config" / "rag_mcp_schema.json"))
 

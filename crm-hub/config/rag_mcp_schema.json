@@ -1,0 +1,200 @@
+[
+  {
+    "name": "search_products",
+    "title": null,
+    "description": "Search independent RAG products. Free text goes in request.semantic_query; exact SKU/ID/specifications use hard_conditions. Results may be knowledge-only without verified offers.",
+    "inputSchema": {
+      "$defs": {
+        "Condition": {
+          "additionalProperties": false,
+          "properties": {
+            "field": {
+              "description": "Canonical field: ProductID, SKU_ID, product_name, Specifications, Material, MOQ, Price, tags or a Profile performance field.",
+              "maxLength": 80,
+              "minLength": 1,
+              "title": "Field",
+              "type": "string"
+            },
+            "op": {
+              "default": "eq",
+              "enum": [
+                "eq",
+                "neq",
+                "contains",
+                "lte",
+                "gte",
+                "lt",
+                "gt",
+                "range",
+                "in"
+              ],
+              "title": "Op",
+              "type": "string"
+            },
+            "value": {
+              "title": "Value"
+            }
+          },
+          "required": [
+            "field",
+            "value"
+          ],
+          "title": "Condition",
+          "type": "object"
+        },
+        "Priority": {
+          "additionalProperties": false,
+          "properties": {
+            "field": {
+              "maxLength": 80,
+              "minLength": 1,
+              "title": "Field",
+              "type": "string"
+            },
+            "level": {
+              "default": "medium",
+              "enum": [
+                "high",
+                "medium",
+                "low"
+              ],
+              "title": "Level",
+              "type": "string"
+            },
+            "goal": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "min",
+                    "max"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Goal"
+            }
+          },
+          "required": [
+            "field"
+          ],
+          "title": "Priority",
+          "type": "object"
+        },
+        "SearchRequest": {
+          "additionalProperties": false,
+          "properties": {
+            "semantic_query": {
+              "default": "",
+              "description": "Natural-language product name, features, use scenarios or similarity query, for example: 足弓支撑和缓冲示例品类. Put free text here, not in query/keywords/scenario.",
+              "maxLength": 4000,
+              "title": "Semantic Query",
+              "type": "string"
+            },
+            "product_category": {
+              "anyOf": [
+                {
+                  "maxLength": 100,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Optional exact category; omit to search all independent products.",
+              "title": "Product Category"
+            },
+            "hard_conditions": {
+              "description": "Exact constraints, such as SKU_ID eq an actual SKU. Unknown price/material are never assumed.",
+              "items": {
+                "$ref": "#/$defs/Condition"
+              },
+              "maxItems": 30,
+              "title": "Hard Conditions",
+              "type": "array"
+            },
+            "soft_conditions": {
+              "items": {
+                "$ref": "#/$defs/Condition"
+              },
+              "maxItems": 30,
+              "title": "Soft Conditions",
+              "type": "array"
+            },
+            "priority": {
+              "items": {
+                "$ref": "#/$defs/Priority"
+              },
+              "maxItems": 30,
+              "title": "Priority",
+              "type": "array"
+            }
+          },
+          "title": "SearchRequest",
+          "type": "object"
+        }
+      },
+      "properties": {
+        "request": {
+          "$ref": "#/$defs/SearchRequest"
+        },
+        "limit": {
+          "default": 5,
+          "maximum": 50,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "request"
+      ],
+      "title": "search_productsArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "get_product_knowledge",
+    "title": null,
+    "description": "Get one stable ProductID and its approved knowledge; never calls CRM.",
+    "inputSchema": {
+      "properties": {
+        "product_id": {
+          "title": "Product Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "product_id"
+      ],
+      "title": "get_product_knowledgeArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  }
+]
