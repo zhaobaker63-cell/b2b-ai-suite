@@ -1,0 +1,7 @@
+{
+  "description": "WorkBuddy 智能体桌面端 MCP 配置",
+  "name": "email",
+  "type": "stdio",
+  "command": "python",
+  "args": ["-m", "mailbox_mcp", "serve"]
+}

@@ -1,0 +1,6 @@
+# Codex 本地 MCP 配置示例
+# 复制以下内容追加到你的 ~/.codex/config.toml 中
+
+[mcp_servers.email]
+command = "python"
+args = ["-m", "mailbox_mcp", "serve"]

@@ -1,0 +1,16 @@
+{
+  "id": "wechat",
+  "label": "微信",
+  "kind": "local_db",
+  "description": "Windows 微信 4.x 本地加密数据库只读通道：SQLCipher 密钥扫描、消息分片、媒体文件映射",
+  "provider": "channels.wechat:WeChatProvider",
+  "platform_key": "wechat",
+  "tools": [
+    "im_search_messages(platform=wechat)",
+    "im_find_media(platform=wechat)",
+    "im_list_sessions(platform=wechat)",
+    "im_list_contacts(platform=wechat)",
+    "im_get_chat_history(platform=wechat)",
+    "wechat_*"
+  ]
+}

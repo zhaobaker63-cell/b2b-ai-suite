@@ -1,0 +1,15 @@
+{
+  "id": "dingtalk",
+  "label": "钉钉",
+  "kind": "local_db",
+  "description": "Windows 钉钉本地数据库只读通道：AES-128-ECB 页解密、128 分片消息、组织成员通讯录",
+  "provider": "channels.dingtalk:DingTalkProvider",
+  "platform_key": "dingtalk",
+  "tools": [
+    "im_search_messages(platform=dingtalk)",
+    "im_find_media(platform=dingtalk)",
+    "im_list_sessions(platform=dingtalk)",
+    "im_list_contacts(platform=dingtalk)",
+    "im_get_chat_history(platform=dingtalk)"
+  ]
+}

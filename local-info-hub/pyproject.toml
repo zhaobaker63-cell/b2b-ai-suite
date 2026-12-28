@@ -1,0 +1,19 @@
+[project]
+name = "local-info-hub"
+version = "1.0.0"
+description = "Local-first read-only information hub for AI agents: email, WeChat, DingTalk, QQ/TIM in one project."
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=2.3.0",
+    "sqlcipher3-wheels>=0.5.7",
+    "zstandard>=0.26.0",
+    "cryptography>=51.0.1",
+    "psutil>=7.2.2",
+    "pywin32>=312",
+]
+
+[project.optional-dependencies]
+keycapture = ["frida>=17.0.0"]
+
+[tool.setuptools.packages.find]
+include = ["hub*", "channels*"]

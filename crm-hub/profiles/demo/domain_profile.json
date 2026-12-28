@@ -1,0 +1,15 @@
+{
+  "profile_id": "demo",
+  "company_display_name": "Demo B2B Co.",
+  "primary_categories": [
+    "sample_product_line"
+  ],
+  "default_approval_period": "2026Q1",
+  "base_currency": "CNY",
+  "currencies": [
+    "USD",
+    "EUR",
+    "CNY"
+  ],
+  "note": "Use synthetic data only for smoke tests and onboarding demos."
+}

@@ -1,0 +1,2 @@
+# Keep the existing FastMCP protocol layer compatible with CRM AI Bridge.
+mcp>=1.23,<2

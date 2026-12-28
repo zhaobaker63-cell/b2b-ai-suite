@@ -1,0 +1,514 @@
+{
+  "release": "2.0.0-local",
+  "repository": "footsecret816/-RAG",
+  "branch": "codex/crm-product-rag-v2",
+  "publication_status": "LOCAL_UNPUBLISHED",
+  "generated_date": "2026-11-06",
+  "scope": "Local feature branch source and tests only. Excludes private business data, configs, models, evidence and this manifest. Not the GitHub main release.",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "git_blob_sha1": "6313b56c57848efce05faa7aa7e901ccfc2886ea"
+    },
+    {
+      "path": ".gitignore",
+      "git_blob_sha1": "dbcea7fdff52776e386c1e4181e2db3102c8f2d8"
+    },
+    {
+      "path": "01-schema/README.md",
+      "git_blob_sha1": "263e885fef9c1e3ac803ade6e47b62dca493d779"
+    },
+    {
+      "path": "01-schema/product-template.md",
+      "git_blob_sha1": "604ee4540646f8036495a9f7666705ca9fe5c0e2"
+    },
+    {
+      "path": "02-taxonomy-rules/A-framework/01-tag-definition-rules.md",
+      "git_blob_sha1": "49d0a82f528cf386a62bad6a10bd23e48245b8a8"
+    },
+    {
+      "path": "02-taxonomy-rules/A-framework/02-synonym-mapping-rules.md",
+      "git_blob_sha1": "e3dcb46041e6779e774cdb6bedd70361b539a651"
+    },
+    {
+      "path": "02-taxonomy-rules/A-framework/03-query-condition-rules.md",
+      "git_blob_sha1": "d6094329b3fce11ead99ee544a0f64bf1c3953e2"
+    },
+    {
+      "path": "02-taxonomy-rules/A-framework/04-priority-rules.md",
+      "git_blob_sha1": "6fd29fc12e3bf1085c19a1e91a87bd256f0ddcec"
+    },
+    {
+      "path": "02-taxonomy-rules/A-framework/05-hard-soft-condition-rules.md",
+      "git_blob_sha1": "52fb7a1dc56c6244cb2d31169974032e8e5ff68a"
+    },
+    {
+      "path": "02-taxonomy-rules/A-framework/06-layer-boundary-rules.md",
+      "git_blob_sha1": "9ff6d59631fd673a2773bc9513c82632b7b2e4cc"
+    },
+    {
+      "path": "02-taxonomy-rules/B-business-knowledge/sample_category/01-material-mapping.md",
+      "git_blob_sha1": "dc0c2e4db70fd2df2bf5dd9845a2bbf2bd06744a"
+    },
+    {
+      "path": "02-taxonomy-rules/B-business-knowledge/sample_category/02-function-tags.md",
+      "git_blob_sha1": "524146a2da163a9b6c6ae1e66c00819c099bbd1f"
+    },
+    {
+      "path": "02-taxonomy-rules/B-business-knowledge/sample_category/03-scenario-tags.md",
+      "git_blob_sha1": "40134bb3ae77f8c80e1e66e95a5e908ca2fbfdf6"
+    },
+    {
+      "path": "02-taxonomy-rules/B-business-knowledge/sample_category/04-special-features.md",
+      "git_blob_sha1": "9ad122671a4fa121b9d656a0202b449398da88f8"
+    },
+    {
+      "path": "02-taxonomy-rules/B-business-knowledge/sample_category/05-performance-attributes.md",
+      "git_blob_sha1": "bd5eccb4cd6a8079d19aba0a7bfce23c03dc0854"
+    },
+    {
+      "path": "02-taxonomy-rules/B-business-knowledge/sample_category/06-business-concept-mapping.md",
+      "git_blob_sha1": "3ae84344385957308a9bd473bfba2cb31fd10bf5"
+    },
+    {
+      "path": "02-taxonomy-rules/B-business-knowledge/sample_category/README.md",
+      "git_blob_sha1": "25dcf279d2ef6e2182c7085df5db76f9032c995c"
+    },
+    {
+      "path": "02-taxonomy-rules/README.md",
+      "git_blob_sha1": "e0bc6e0d972d67a23f8589dd981139fbfa5ed07f"
+    },
+    {
+      "path": "03-data-management/01-local-kb-structure.md",
+      "git_blob_sha1": "393030ad10942ecccdd96a1eac5b6268472a01f0"
+    },
+    {
+      "path": "03-data-management/02-field-automation-levels.md",
+      "git_blob_sha1": "b82668cee5a6b7279858d23a783daa7d4aeb57e7"
+    },
+    {
+      "path": "03-data-management/03-ingestion-and-normalization.md",
+      "git_blob_sha1": "dbd2c8052a42b0c0dd405cf589ee486fd362a00f"
+    },
+    {
+      "path": "03-data-management/04-product-maintenance.md",
+      "git_blob_sha1": "38402b829a9574426b48039314c482a5800b7039"
+    },
+    {
+      "path": "03-data-management/05-data-validation.md",
+      "git_blob_sha1": "bcb982f659a53ee1e8693999c5f5c03427775bc3"
+    },
+    {
+      "path": "03-data-management/06-change-handoff.md",
+      "git_blob_sha1": "3c6cf52ccb2b7b17dab54552e7104cd1b2ee9ace"
+    },
+    {
+      "path": "03-data-management/README.md",
+      "git_blob_sha1": "414df9e02e54e7a225b08263dabb08bd65eefc8b"
+    },
+    {
+      "path": "03-data-management/runtime/README.md",
+      "git_blob_sha1": "f73c17b44940009e85f8bf92b6ab76be7bedab74"
+    },
+    {
+      "path": "03-data-management/runtime/common.py",
+      "git_blob_sha1": "a7a37f9c61b8e4265b70fea5c29b763bcbb1fe19"
+    },
+    {
+      "path": "03-data-management/runtime/delete_product.py",
+      "git_blob_sha1": "46446c22f41696735d82a7bada7b739c7351403c"
+    },
+    {
+      "path": "03-data-management/runtime/ingest_table.py",
+      "git_blob_sha1": "2a7893bdca9b9924a73b3133550d5b3bdbca113e"
+    },
+    {
+      "path": "03-data-management/runtime/maintenance.py",
+      "git_blob_sha1": "af3339d40a153cbea592931d14ea4d8122235258"
+    },
+    {
+      "path": "03-data-management/runtime/patch_candidate.py",
+      "git_blob_sha1": "ecc99235692e8a4862e6b7f505f5dd8f7d1ac33f"
+    },
+    {
+      "path": "03-data-management/runtime/requirements.txt",
+      "git_blob_sha1": "7427ea5eae328f0ba65317a47995858827f7f3f8"
+    },
+    {
+      "path": "03-data-management/runtime/validate_candidate.py",
+      "git_blob_sha1": "0e740d29303115c5ddd1d64f438ecd09e5108ef1"
+    },
+    {
+      "path": "04-search/01-search-object-model.md",
+      "git_blob_sha1": "1c0dfd34e53686c6f0efca332a7901a13c16df37"
+    },
+    {
+      "path": "04-search/02-index-build-and-sync.md",
+      "git_blob_sha1": "c8100854c2f13053ca4c25fa0505714e84a9357a"
+    },
+    {
+      "path": "04-search/03-hybrid-retrieval.md",
+      "git_blob_sha1": "a42b1fed7837f93fb702f3772754949f6bc64c3c"
+    },
+    {
+      "path": "04-search/04-ranking-and-search-result.md",
+      "git_blob_sha1": "6ae8aa47e98209adb55759451b3bde01e339489f"
+    },
+    {
+      "path": "04-search/05-semantic-text-and-vector.md",
+      "git_blob_sha1": "8a523060272849c7a3671ff1f0a26c1aebe3ee9e"
+    },
+    {
+      "path": "04-search/06-index-storage-and-runtime.md",
+      "git_blob_sha1": "4bc9895c73965b50e67f1c918ef5603655292223"
+    },
+    {
+      "path": "04-search/README.md",
+      "git_blob_sha1": "5c017214e75ce35962c2acde4a534e5aa8922796"
+    },
+    {
+      "path": "04-search/runtime/README.md",
+      "git_blob_sha1": "bb32b3f119bddfae9ca5aa2484f529a6c9cae153"
+    },
+    {
+      "path": "04-search/runtime/bootstrap.py",
+      "git_blob_sha1": "162dfda29ed06192fc5e0f34651d70eaf4072464"
+    },
+    {
+      "path": "04-search/runtime/build_index.py",
+      "git_blob_sha1": "f756a21708b400b615a59a7f21a21be2ebfff8dd"
+    },
+    {
+      "path": "04-search/runtime/config.py",
+      "git_blob_sha1": "d1d9ace42a717ab5b5c12c82705385dec6fa6177"
+    },
+    {
+      "path": "04-search/runtime/embedder.py",
+      "git_blob_sha1": "4a8daf7de4ad8361efcbd07473f8633ebbdb25df"
+    },
+    {
+      "path": "04-search/runtime/hybrid_search.py",
+      "git_blob_sha1": "ecb3ee7e728d0da679eefceac9fdf679a216463c"
+    },
+    {
+      "path": "04-search/runtime/index_store.py",
+      "git_blob_sha1": "581fffa1f2c8124caa02335f908e8843444444df"
+    },
+    {
+      "path": "04-search/runtime/io_utils.py",
+      "git_blob_sha1": "36bd984048e25da35b7da7684acd7cd9517b0174"
+    },
+    {
+      "path": "04-search/runtime/keyword_index.py",
+      "git_blob_sha1": "74324f559c5f697f18ffa9bf03ac093127ebaa3f"
+    },
+    {
+      "path": "04-search/runtime/product_loader.py",
+      "git_blob_sha1": "f6b015db11722d47b3b9a8dd627b78a751fc617f"
+    },
+    {
+      "path": "04-search/runtime/ranking.py",
+      "git_blob_sha1": "b0d38f0aa24312db50ef94cdf8d369ef4523770c"
+    },
+    {
+      "path": "04-search/runtime/requirements.txt",
+      "git_blob_sha1": "26ef28dd61e1ccaa95ea3794bec515d7d2af459a"
+    },
+    {
+      "path": "04-search/runtime/search.py",
+      "git_blob_sha1": "0f89382090824331f4484954736c6bb3970d26f2"
+    },
+    {
+      "path": "04-search/runtime/update_index.py",
+      "git_blob_sha1": "f5da7db1bf15644354f05cac03a72e41ef37acd1"
+    },
+    {
+      "path": "04-search/runtime/validate_index.py",
+      "git_blob_sha1": "dee960113d0230e26ca0089acfd07267424be769"
+    },
+    {
+      "path": "05-retrieval-tool/01-tool-contract.md",
+      "git_blob_sha1": "36e3d33c25a82c404b3ae416d7db8b07ba6fd221"
+    },
+    {
+      "path": "05-retrieval-tool/02-query-normalization.md",
+      "git_blob_sha1": "b5f0a04e3e131185824b4a2305957906c594ce51"
+    },
+    {
+      "path": "05-retrieval-tool/03-retrieval-orchestration.md",
+      "git_blob_sha1": "e6cbe73f5cc51f58b561514186466c869549a293"
+    },
+    {
+      "path": "05-retrieval-tool/04-interface-schema.md",
+      "git_blob_sha1": "3ea1ec620b1522101791a2a98ed634f3c3527be1"
+    },
+    {
+      "path": "05-retrieval-tool/README.md",
+      "git_blob_sha1": "f15d67839dcd2036332d67f07e639a29ed9fcf68"
+    },
+    {
+      "path": "05-retrieval-tool/runtime/mcp_server.py",
+      "git_blob_sha1": "40f33c608fba098b0254b1f41641ea0802b5faf5"
+    },
+    {
+      "path": "05-retrieval-tool/runtime/normalize_request.py",
+      "git_blob_sha1": "ada7a5cf5f1fce20704fd118faa412698136c930"
+    },
+    {
+      "path": "05-retrieval-tool/runtime/request_schema.py",
+      "git_blob_sha1": "ce97ba7b0005f69ee912f0263c6ab8868c60269c"
+    },
+    {
+      "path": "05-retrieval-tool/runtime/retrieval.py",
+      "git_blob_sha1": "a9aa569d3354a24368a256590bcda216140c49b4"
+    },
+    {
+      "path": "06-agent/01-agent-policy.md",
+      "git_blob_sha1": "7591a08f96e54d7cf42725eb875ce668a69abcc9"
+    },
+    {
+      "path": "06-agent/02-tool-calling-rules.md",
+      "git_blob_sha1": "0d462af8c1797a217778f14743dae41af666ea22"
+    },
+    {
+      "path": "06-agent/03-response-format.md",
+      "git_blob_sha1": "5c6e3cd7275119e348538e9479c59a4d19a3958d"
+    },
+    {
+      "path": "06-agent/04-category-display-fields.md",
+      "git_blob_sha1": "910ce2ba8f9bf2807d9f2d9bc5619e5154ecb136"
+    },
+    {
+      "path": "06-agent/README.md",
+      "git_blob_sha1": "76bf932465a9d3d64ed9371cec0c89aabe58c9ec"
+    },
+    {
+      "path": "07-tests/01-data-pipeline-tests.md",
+      "git_blob_sha1": "3615e36cc176d75a9a788e5911d4e28dab40b7b4"
+    },
+    {
+      "path": "07-tests/02-search-tests.md",
+      "git_blob_sha1": "96efc0c89ba6f782edadd5d2c0ffc0a4501073bc"
+    },
+    {
+      "path": "07-tests/03-retrieval-tool-tests.md",
+      "git_blob_sha1": "dc302312ef68379478cc3fc23deec6f86fe63acb"
+    },
+    {
+      "path": "07-tests/04-agent-tests.md",
+      "git_blob_sha1": "d5777f1ac62e5ef1f58fdd8791112cda5c1f8877"
+    },
+    {
+      "path": "07-tests/05-regression-suite.md",
+      "git_blob_sha1": "ead0c4ec1c00f0b2e2988429a20a88bee5fef0aa"
+    },
+    {
+      "path": "07-tests/README.md",
+      "git_blob_sha1": "a0e41bddac9196d13c9434086be1561452852196"
+    },
+    {
+      "path": "07-tests/runtime/README.md",
+      "git_blob_sha1": "1705fbb45497cfdcd350896f4c4c33a05ae6b483"
+    },
+    {
+      "path": "07-tests/runtime/real_v2_acceptance.py",
+      "git_blob_sha1": "418a37a8e0698765919ea6e7eea5367e6b38d0d2"
+    },
+    {
+      "path": "07-tests/runtime/regression_cases.example.json",
+      "git_blob_sha1": "96722aff31ecfd45372eba072262aeaf9e03bc7b"
+    },
+    {
+      "path": "07-tests/runtime/regression_runner.py",
+      "git_blob_sha1": "ea862d6052eef7dd3b26dd1f34efc3325b837e3d"
+    },
+    {
+      "path": "07-tests/runtime/test_core.py",
+      "git_blob_sha1": "59c664fdf3e16e59fded6512ea2ca43ca7786053"
+    },
+    {
+      "path": "07-tests/runtime/test_data_management.py",
+      "git_blob_sha1": "b249ea693c08625a32178020b49d0420fb7bacc7"
+    },
+    {
+      "path": "07-tests/runtime/test_interface_v2.py",
+      "git_blob_sha1": "01164cac712388e2042df6b98930783bc2b6a043"
+    },
+    {
+      "path": "07-tests/runtime/test_lossless.py",
+      "git_blob_sha1": "7c3bedb2a3a8a48185d2021d6ede98727fb4116e"
+    },
+    {
+      "path": "07-tests/runtime/test_profile_modularization.py",
+      "git_blob_sha1": "e5374991cb64eaaec04d2472ffb971194fd0a09e"
+    },
+    {
+      "path": "07-tests/runtime/test_sources_v2.py",
+      "git_blob_sha1": "9735ec4e22ff390fd97134f89497677aa504ec3c"
+    },
+    {
+      "path": "README.md",
+      "git_blob_sha1": "1aa7942b880191fe01c6ac730a2b803bb6460e56"
+    },
+    {
+      "path": "SKILL.md",
+      "git_blob_sha1": "445961c677e98fed28084669479b409530293545"
+    },
+    {
+      "path": "adapters/README.md",
+      "git_blob_sha1": "cd2e8574ebed29ee07f63e9b2aebcc96bd7e91dc"
+    },
+    {
+      "path": "adapters/accio-work/README.md",
+      "git_blob_sha1": "f281974ff16730db5c3680136e7756064629ca93"
+    },
+    {
+      "path": "adapters/claude/README.md",
+      "git_blob_sha1": "cc0d252c035327e18313cd285b44dce8a20c7968"
+    },
+    {
+      "path": "adapters/codex/README.md",
+      "git_blob_sha1": "1aa6707a27340d4d724af7f1bef685bc33f85ae7"
+    },
+    {
+      "path": "adapters/deepseek-harness/README.md",
+      "git_blob_sha1": "0f5dcd1c485ac664d408089d976a9443aac8d487"
+    },
+    {
+      "path": "adapters/generic/README.md",
+      "git_blob_sha1": "696f959e56495f437c25410ba0bc0184a06470d6"
+    },
+    {
+      "path": "adapters/workbuddy/README.md",
+      "git_blob_sha1": "a11d24956e8de77bfa80e72339def6f7d6104111"
+    },
+    {
+      "path": "data_sources/__init__.py",
+      "git_blob_sha1": "ffe11e279b1d52e7c9181a65c61804fa39b0182f"
+    },
+    {
+      "path": "data_sources/cli.py",
+      "git_blob_sha1": "a19e153d3386f607df5ffcdfb1c9f0c91bf50b03"
+    },
+    {
+      "path": "data_sources/engine.py",
+      "git_blob_sha1": "d9b97fb23b2b94a59a943dee09d9f189b80d7b8c"
+    },
+    {
+      "path": "data_sources/crm-source.example.json",
+      "git_blob_sha1": "a7a516c71ca8e2e74fb4756b0150e26d8f1f8c44"
+    },
+    {
+      "path": "data_sources/crm_mcp.py",
+      "git_blob_sha1": "3f386156fa40ce5a8904c253c81f30b462c96666"
+    },
+    {
+      "path": "data_sources/import_library.py",
+      "git_blob_sha1": "e7c0010710c14a54ed3ab0f9128a2eb0459f13fe"
+    },
+    {
+      "path": "data_sources/index_builder.py",
+      "git_blob_sha1": "7d21d6f49e3e658d7f978883e3ffa8e7bda0c1ee"
+    },
+    {
+      "path": "data_sources/knowledge.py",
+      "git_blob_sha1": "3b0f9b60700c2ab524a8ae3de5934d32a4d5a3c8"
+    },
+    {
+      "path": "data_sources/maintenance_adapter.py",
+      "git_blob_sha1": "c93619d6be8360ea50a67a9bbd3890c58b311460"
+    },
+    {
+      "path": "data_sources/migration.py",
+      "git_blob_sha1": "ded899af9644ff2c41280004c4055d1635c38da6"
+    },
+    {
+      "path": "data_sources/ownership.py",
+      "git_blob_sha1": "a47b9e76073162866e9ea32a68e077bb16d77d1c"
+    },
+    {
+      "path": "data_sources/requirements.txt",
+      "git_blob_sha1": "af30f84c3d50426b20a0d5e77e2188772e1d6e3b"
+    },
+    {
+      "path": "data_sources/storage.py",
+      "git_blob_sha1": "92e9d2acaf182617add5bb556a17c9ce57b2a132"
+    },
+    {
+      "path": "docs/01-architecture.md",
+      "git_blob_sha1": "903a38f2ac10ac1b6380f98e11c637f58a7b16ef"
+    },
+    {
+      "path": "docs/02-data-flow.md",
+      "git_blob_sha1": "764e6081a1782bafc96e89542dcb915086f891d9"
+    },
+    {
+      "path": "docs/03-deployment-guide.md",
+      "git_blob_sha1": "afa210bfbef1e531a8e2083410e5121faadb81f4"
+    },
+    {
+      "path": "docs/04-operation-guide.md",
+      "git_blob_sha1": "a58e9f927ffde1bfc50091e0badf5b1ec825a05c"
+    },
+    {
+      "path": "docs/05-changelog.md",
+      "git_blob_sha1": "61f07439eb533c80077037440b2491cccf6b2b3f"
+    },
+    {
+      "path": "docs/README.md",
+      "git_blob_sha1": "9dc26dd3695608f6e5e1c8e175cbe3c48c53331e"
+    },
+    {
+      "path": "docs/V2_INTEGRATION.md",
+      "git_blob_sha1": "5757b1587319acbd4549a9e10dff017118e77740"
+    },
+    {
+      "path": "knowledge_document.py",
+      "git_blob_sha1": "e01e7d37aff87d2299e6ea1cd453d2dfd570cd62"
+    },
+    {
+      "path": "profiles/__init__.py",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "profiles/active-profile.yaml",
+      "git_blob_sha1": "2290879fbb7551eb51db7c09d8a42de5ff502d3c"
+    },
+    {
+      "path": "profiles/profile_loader.py",
+      "git_blob_sha1": "b046941735ac49e257c3b4b2a06bfe4b702584d5"
+    },
+    {
+      "path": "profiles/demo/company.yaml",
+      "git_blob_sha1": "37c20a75326ae7f1313306bf43b4e0c26a075667"
+    },
+    {
+      "path": "profiles/demo/products/sample_category/profile.yaml",
+      "git_blob_sha1": "a5c0b0d089122cd621166979ce8f853da68fc65f"
+    },
+    {
+      "path": "skills/product-knowledge-retrieval/SKILL.md",
+      "git_blob_sha1": "191f1894b368c9acf821483a2c6d35bfc3207230"
+    },
+    {
+      "path": "skills/product-knowledge-retrieval/references/data-model.md",
+      "git_blob_sha1": "0f79a3ed26d33dde68ecbfa05b02deb8f18c8c2b"
+    },
+    {
+      "path": "skills/product-knowledge-retrieval/references/query-rules.md",
+      "git_blob_sha1": "0f1af872d1308a0de28b2174cc9907c20278937f"
+    },
+    {
+      "path": "skills/product-knowledge-retrieval/references/runtime-and-maintenance.md",
+      "git_blob_sha1": "7d8d0d3699cbe37f290b54850421a1e695c0e8ca"
+    },
+    {
+      "path": "sync/README.md",
+      "git_blob_sha1": "bbab573b923d65429ed7d39e3f26eb27317e0bf5"
+    },
+    {
+      "path": "sync/verify_sync.py",
+      "git_blob_sha1": "1f805ef39c901def079efeabc9909ada435c9ac8"
+    }
+  ]
+}

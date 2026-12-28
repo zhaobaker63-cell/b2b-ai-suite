@@ -1,0 +1,11 @@
+{
+  "description": "DeepSeek Harness Agent 评测与运行框架 MCP 配置",
+  "mcp_servers": [
+    {
+      "name": "email",
+      "transport": "stdio",
+      "command": "python",
+      "args": ["-m", "mailbox_mcp", "serve"]
+    }
+  ]
+}

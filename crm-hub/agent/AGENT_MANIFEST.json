@@ -1,0 +1,74 @@
+{
+  "agent_id": "crm-rag-data-expert",
+  "name": "CRM CRM与产品情报专家",
+  "version": "1.1.0-rc3",
+  "role_description": "专注于企业CRM 历史采购销售事实核算、受控动态经营分析、产品档案及向量语义选品推荐的专业数据智能体。内置面向一线业务与管理层的可视化决策看板呈现规范。",
+  "architecture_level": "Level-2 Enhanced Logical Isolation",
+  "mcp_servers": [
+    {
+      "name": "crm-ai-bridge-real",
+      "tools_count": 24,
+      "access_mode": "READ_ONLY",
+      "dynamic_analysis_tools": [
+        "describe_dynamic_analysis",
+        "run_dynamic_analysis"
+      ],
+      "protocol": "stdio",
+      "launcher": "03-MCP接入配置/accio/stdio_launcher.py crm"
+    },
+    {
+      "name": "product-rag-v2",
+      "tools_count": 2,
+      "access_mode": "READ_ONLY",
+      "protocol": "stdio",
+      "launcher": "03-MCP接入配置/accio/stdio_launcher.py rag"
+    }
+  ],
+  "private_skills": [
+    {
+      "id": "crm-customer-evidence",
+      "path": "skills/crm-customer-evidence",
+      "scope": "agent_private_only"
+    },
+    {
+      "id": "product-rag-intelligence",
+      "path": "skills/product-rag-intelligence",
+      "scope": "agent_private_only"
+    },
+    {
+      "id": "crm-product-orchestration",
+      "path": "skills/crm-product-orchestration",
+      "scope": "agent_private_only"
+    },
+    {
+      "id": "dynamic-business-analysis",
+      "path": "skills/dynamic-business-analysis",
+      "scope": "agent_private_only"
+    },
+    {
+      "id": "business-report-presentation",
+      "path": "skills/business-report-presentation",
+      "scope": "agent_private_only"
+    }
+  ],
+  "data_bindings": {
+    "crm_snapshot": "snapshot-18e22ce78f514bef9d364257e9e54353-history-v1",
+    "rag_generation": "39686d789c874f7bb53f98cd81a4d316",
+    "manual_knowledge_truth": "private/product-rag-v2/Product_Data/Manual_Knowledge/entries.json"
+  },
+  "operational_guards": {
+    "read_only_enforced": true,
+    "lock_timeout_seconds": 30,
+    "idle_exit_seconds": 600,
+    "in_flight_protection": true,
+    "telemetry_enabled": true,
+    "dynamic_analysis": {
+      "execution_model": "structured_plan_to_parameterized_readonly_sql",
+      "accepts_arbitrary_sql": false,
+      "accepts_arbitrary_python": false,
+      "timeout_seconds": 5,
+      "max_groups": 200,
+      "currency_unit_auto_partition": true
+    }
+  }
+}

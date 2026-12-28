@@ -1,0 +1,10 @@
+{
+  "GATEWAY_HOST": "127.0.0.1",
+  "GATEWAY_PORT": 8765,
+  "GATEWAY_ALLOW_LOOPBACK_ADMIN": false,
+  "GATEWAY_MEDIA_REQUIRE_AUTH": true,
+  "GATEWAY_MEDIA_DIR": "/path/to/external/product_images",
+  "GATEWAY_HMAC_SALT": "<SET_STRONG_RANDOM_SECRET_IN_ENV>",
+  "GATEWAY_KEYS_STORE": "/path/to/external/keys_store.json",
+  "GATEWAY_AUDIT_DB": "/path/to/external/audit.db"
+}

@@ -1,0 +1,12 @@
+{
+  "source_id": "company-crm-products",
+  "command": "powershell.exe",
+  "args": [
+    "-NoProfile",
+    "-File",
+    "<CRM-workspace>/scripts/start-reader.ps1",
+    "-Action",
+    "ProductMcp"
+  ],
+  "cwd": "<CRM-workspace>"
+}

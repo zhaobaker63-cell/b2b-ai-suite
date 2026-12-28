@@ -1,0 +1,15 @@
+{
+  "id": "qq_tim",
+  "label": "QQ/TIM",
+  "kind": "local_db",
+  "description": "Windows QQ/TIM 本地数据库只读通道：XXTEA 页解密、索引库会话与消息、接收文件索引",
+  "provider": "channels.qq_tim:QQProvider",
+  "platform_key": "qq",
+  "tools": [
+    "im_search_messages(platform=qq)",
+    "im_find_media(platform=qq)",
+    "im_list_sessions(platform=qq)",
+    "im_list_contacts(platform=qq)",
+    "im_get_chat_history(platform=qq)"
+  ]
+}

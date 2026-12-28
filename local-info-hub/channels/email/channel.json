@@ -1,0 +1,16 @@
+{
+  "id": "email",
+  "label": "邮箱",
+  "kind": "imap",
+  "description": "通用企业邮箱只读通道：IMAP EXAMINE 只读模式，支持收件箱与已发送",
+  "provider": "channels.email.adapter:EmailChannel",
+  "tools": [
+    "mail_list_folders",
+    "mail_search",
+    "mail_get_message",
+    "mail_get_attachment",
+    "mail_get_thread"
+  ],
+  "config": "~/.local-info-hub/config.json (可用环境变量 MAIL_CONFIG 覆盖)",
+  "standalone_entry": "channels/email/run_mcp.py"
+}

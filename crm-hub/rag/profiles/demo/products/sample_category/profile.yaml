@@ -1,0 +1,6 @@
+id: sample_category
+display_name: 示例品类
+directory: sample_category
+tags:
+  function: [breathable, durable, lightweight]
+  scenario: [outdoor, daily, sport]

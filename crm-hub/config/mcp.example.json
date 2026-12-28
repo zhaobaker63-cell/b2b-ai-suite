@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "enterprise-crm-gateway": {
+      "command": "pythonw",
+      "args": [
+        "-B",
+        "gateway/client/mcp_adapter.py",
+        "http://<GATEWAY_HOST_OR_VPN_IP>:8765"
+      ]
+    }
+  }
+}

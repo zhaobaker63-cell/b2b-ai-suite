@@ -1,0 +1,15 @@
+{
+  "profile_id": "example-b2b",
+  "company_display_name": "Example Trading Co.",
+  "primary_categories": [
+    "category_a",
+    "category_b"
+  ],
+  "default_approval_period": "2026Q1",
+  "base_currency": "CNY",
+  "currencies": [
+    "USD",
+    "EUR",
+    "CNY"
+  ]
+}

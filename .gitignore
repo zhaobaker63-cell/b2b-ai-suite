@@ -1,0 +1,31 @@
+# Private & runtime data
+private/
+data/
+models/
+_models/
+Product_Data/
+*.sqlite
+*.sqlite3
+*.db
+*.bak
+*.xlsx
+*.xls
+*.zip
+*.tar.gz
+
+# Secrets & local configs
+.env
+*.local.json
+config.json
+keys_store.json
+audit.db
+
+# Build artifacts & caches
+dist/
+build/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.venv/
+venv/

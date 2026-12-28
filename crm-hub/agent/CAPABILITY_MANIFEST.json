@@ -1,0 +1,102 @@
+{
+  "manifest_version": 1,
+  "agent_id": "crm-rag-data-expert",
+  "agent_version": "1.1.0-rc3",
+  "architecture": "single_agent_with_private_skills_and_readonly_mcp_modules",
+  "skills": {
+    "crm-customer-evidence": {
+      "mcp_server": "crm-ai-bridge-real",
+      "tools": [
+        "get_database_status",
+        "list_business_tables",
+        "find_customer",
+        "find_product",
+        "find_product_specifications",
+        "get_customer_quotes",
+        "get_customer_contracts",
+        "get_customer_contracts_in_year",
+        "get_contract_details",
+        "get_quote_details",
+        "get_customer_contract_items",
+        "get_purchase_orders",
+        "get_purchase_order_details",
+        "get_customer_overview",
+        "get_customer_profile",
+        "get_customer_business_profile",
+        "get_customer_products",
+        "get_quarterly_top_customers",
+        "get_customer_factory_distribution",
+        "get_customer_category_orders",
+        "get_category_factory_summary",
+        "query_business_history"
+      ],
+      "access_mode": "READ_ONLY",
+      "notes": [
+        "get_customer_products remains relationship-gated and may return RELATIONSHIP_UNVERIFIED",
+        "released customer orders use purchase-order date and released_only=true"
+      ]
+    },
+    "dynamic-business-analysis": {
+      "mcp_server": "crm-ai-bridge-real",
+      "tools": [
+        "describe_dynamic_analysis",
+        "run_dynamic_analysis"
+      ],
+      "access_mode": "READ_ONLY",
+      "guards": {
+        "accepts_arbitrary_sql": false,
+        "accepts_arbitrary_python": false,
+        "timeout_seconds": 5,
+        "max_groups": 200,
+        "currency_unit_auto_partition": true
+      }
+    },
+    "product-rag-intelligence": {
+      "mcp_server": "product-rag-v2",
+      "tools": [
+        "search_products",
+        "get_product_knowledge"
+      ],
+      "access_mode": "READ_ONLY",
+      "notes": [
+        "Product identity uses verified source_id and external_id when available",
+        "Product judgement combines image evidence, specifications and reviewed knowledge"
+      ]
+    },
+    "crm-product-orchestration": {
+      "mcp_servers": [
+        "crm-ai-bridge-real",
+        "product-rag-v2"
+      ],
+      "tools": [],
+      "access_mode": "ORCHESTRATION_ONLY",
+      "notes": [
+        "No direct database access",
+        "No current price band without an approved quote",
+        "Unresolved product relationships prevent claims that a candidate was never purchased"
+      ]
+    },
+    "business-report-presentation": {
+      "mcp_servers": [],
+      "tools": [],
+      "access_mode": "PRESENTATION_ONLY",
+      "notes": [
+        "Outputs compact visual cards and widgets",
+        "Integrates real product thumbnails and selling point tags",
+        "Provides copy-pasteable follow-up pitches for sales representatives"
+      ]
+    }
+  },
+  "data_bindings": {
+    "crm_active_pointer": "private/sqlite-v1/active.json",
+    "rag_active_pointer": "private/product-rag-v2/Product_Data/active.json",
+    "manual_knowledge_truth": "private/product-rag-v2/Product_Data/Manual_Knowledge/entries.json",
+    "operator_input_workbook": "02-产品信息补充/产品盘点与补录清单表.xlsx"
+  },
+  "evidence": [
+    "private/analysis/dynamic-analysis-acceptance-20261120.json",
+    "private/analysis/accio-agent-acceptance-20261119/acceptance.json",
+    "private/analysis/crm-full-history/full-reconciliation.json",
+    "private/analysis/manual-knowledge-storage.json"
+  ]
+}

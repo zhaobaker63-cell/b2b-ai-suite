@@ -1,0 +1,9 @@
+{
+  "name": "local-info-hub",
+  "displayName": "本地信息源中枢",
+  "version": "1.0.0",
+  "description": "本地信息源统一接入：企业邮箱（收件箱/已发送）、微信、钉钉、QQ/TIM 全渠道只读检索，支持全文搜索、附件定位、通讯录、会话与按需增量同步。",
+  "author": "Local Info Hub",
+  "icon": "🗂️",
+  "category": "business"
+}

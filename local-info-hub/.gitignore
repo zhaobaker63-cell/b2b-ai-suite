@@ -1,0 +1,16 @@
+# runtime data (local only)
+.venv/
+data/
+.cache/
+.migration-backup/
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# misc
+*.log
+.DS_Store
+Thumbs.db
